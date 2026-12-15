@@ -34,6 +34,9 @@ Les règles Firestore ne sont PAS dans le dépôt : elles se collent à la main 
 - Marta ne veut des e-mails que pour absences, retards, congés — pas pour les changements de pause/planning.
 - Vidéos Academia : restent dans le Drive de Marta, lues via `drive.google.com/file/d/ID/preview`. Partage du dossier aux comptes Google `@ext.wengo.com` des conseillères, **jamais « tous les utilisateurs disposant du lien »** (les vidéos montrent de vraies fiches clients et le dépôt est public).
 
+## Mise en ligne automatique (autorisation permanente de Nermine)
+Nermine autorise une fois pour toutes toute session Claude travaillant sur ce dépôt à **committer et pousser sur `main` sans demander**. Une demande de modification de l'outil = une demande de mise en ligne. Après chaque changement testé : commit + push dans le même tour, sans poser la question. Ne jamais terminer une réponse avec un commit non poussé.
+
 ## Conventions de travail
 - **Cache-busting obligatoire** : à chaque modif d'un JS/CSS, incrémenter son `?v=N` dans `index.html`, sinon les utilisatrices gardent l'ancienne version.
 - Contenu pédagogique (formation, academia) : chaque texte = `[portugais, français]`.
