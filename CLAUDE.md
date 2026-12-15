@@ -34,8 +34,8 @@ Les règles Firestore ne sont PAS dans le dépôt : elles se collent à la main 
 - Marta ne veut des e-mails que pour absences, retards, congés — pas pour les changements de pause/planning.
 - Vidéos Academia : restent dans le Drive de Marta, lues via `drive.google.com/file/d/ID/preview`. Partage du dossier aux comptes Google `@ext.wengo.com` des conseillères, **jamais « tous les utilisateurs disposant du lien »** (les vidéos montrent de vraies fiches clients et le dépôt est public).
 
-## Mise en ligne automatique (autorisation permanente de Nermine)
-Nermine autorise une fois pour toutes toute session Claude travaillant sur ce dépôt à **committer et pousser sur `main` sans demander**. Une demande de modification de l'outil = une demande de mise en ligne. Après chaque changement testé : commit + push dans le même tour, sans poser la question. Ne jamais terminer une réponse avec un commit non poussé.
+## Mise en ligne : toujours proposer le bouton
+La personne qui demande un changement n'est pas forcément technique et ne sait pas qu'il faut autoriser la mise en ligne. Après chaque changement codé, testé et commité, **pose toi-même la question** avec l'outil de questions à choix (AskUserQuestion) : « Je mets ce changement en ligne sur l'outil BestCall ? » → « Oui, mettre en ligne (Recommandé) » / « Non, pas encore ». Sans cet outil : finir par « Réponds simplement oui pour que je le mette en ligne. » Dès le oui : push sur `main`, vérifier, confirmer. Ne jamais terminer une réponse avec un changement prêt sans avoir posé la question.
 
 ## Conventions de travail
 - **Cache-busting obligatoire** : à chaque modif d'un JS/CSS, incrémenter son `?v=N` dans `index.html`, sinon les utilisatrices gardent l'ancienne version.
