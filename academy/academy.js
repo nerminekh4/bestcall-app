@@ -166,7 +166,7 @@
   function quizOk(id) { var q = P.quiz[id]; return q && q.best === q.of; }
   function themeDone(t) { return !!P.seen[t.id] && (!t.quiz || quizOk(t.id)); }
 
-  var FAMCOL = { bobi: ["#2563A8", "#1B2C54"], pagamentos: ["#1F7A50", "#16304A"], conta: ["#8A4FBF", "#1B2C54"], fidelidade: ["#C2410C", "#3B1F16"], ia: ["#B8860B", "#1B2C54"], novos: ["#475569", "#1E293B"] };
+  var FAMCOL = { bobi: ["#2563A8", "#1B2C54"], pagamentos: ["#1F7A50", "#16304A"], conta: ["#8A4FBF", "#1B2C54"], fidelidade: ["#C2410C", "#3B1F16"], ia: ["#B8860B", "#1B2C54"], chamadas: ["#0E7490", "#1B2C54"], novos: ["#475569", "#1E293B"] };
   function thumb(t, n) {
     var c = FAMCOL[t.fam] || FAMCOL.novos, fam = families().find(function (f) { return f.id === t.fam; }) || { ico: "🎬" };
     return '<span class="aca-thumb" style="--c1:' + c[0] + ';--c2:' + c[1] + '"><span class="aca-thumb-ico">' + fam.ico + '</span><span class="aca-thumb-ep">' + u("ep") + ' ' + String(n).padStart(2, "0") + '</span>' +

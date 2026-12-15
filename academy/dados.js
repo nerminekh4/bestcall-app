@@ -11,7 +11,8 @@ BCA.familias = [
   { id: "pagamentos", ico: "💳", t: ["Pagamentos e cobranças", "Paiements et recouvrement"] },
   { id: "conta", ico: "🔐", t: ["Conta do cliente", "Compte client"] },
   { id: "fidelidade", ico: "🎁", t: ["Fidelidade e apadrinhamento", "Fidélité et parrainage"] },
-  { id: "ia", ico: "✨", t: ["Ferramentas IA", "Outils IA"] }
+  { id: "ia", ico: "✨", t: ["Ferramentas IA", "Outils IA"] },
+  { id: "chamadas", ico: "📞", t: ["Chamadas de saída e campanhas", "Appels sortants et campagnes"] }
 ];
 
 BCA.temas = [
@@ -224,6 +225,143 @@ BCA.temas = [
     ]
   },
 
+  {
+    id: "analisar-fatura", fam: "pagamentos", dur: "11 min", data: "29/11/2026",
+    video: "1BgvQIhYbEfbc-TUouxBQqOOkB-ZYK8gr", notas: "1ipdXDDrfQchDSyAswNwz0glPomc9s5LRlah3WGzxJPE",
+    t: ["Analisar uma transação, uma fatura e um reembolso", "Analyser une transaction, une facture et un remboursement"],
+    intro: ["Onde ler como o cliente pagou, se pagou as despesas de telemóvel e se um reembolso já foi feito — e para onde foi.",
+            "Où lire comment le client a payé, s'il a payé les frais de mobile et si un remboursement a déjà été fait — et où il est parti."],
+    pontos: [
+      ["A linha da transação mostra o canal, a data, o valor, a fatura associada, a tarifa aplicada, a duração, o especialista e o número usado.",
+       "La ligne de transaction montre le canal, la date, le montant, la facture associée, le tarif appliqué, la durée, le spécialiste et le numéro utilisé."],
+      ["Passa o rato por cima do número do cliente: diz logo se é telemóvel ou fixo.",
+       "Survole le numéro du client : il indique tout de suite si c'est un mobile ou un fixe."],
+      ["A palavra « refund » na linha = a consulta foi reembolsada.",
+       "Le mot « refund » sur la ligne = la consultation a été remboursée."],
+      ["Para saber quando, quanto e para onde foi um reembolso: abre a fatura do reembolso → « flux financier ». O valor aparece em negativo, com o destino (cartão ou porta-moedas).",
+       "Pour savoir quand, combien et où est parti un remboursement : ouvre la facture du remboursement → « flux financier ». Le montant apparaît en négatif, avec la destination (carte ou porte-monnaie)."],
+      ["O « flux financier » da fatura mostra também como a consulta foi paga: cartão, porta-moedas, minutos — ou uma mistura (ex.: parte cartão + parte porta-moedas).",
+       "Le « flux financier » de la facture montre aussi comment la consultation a été payée : carte, porte-monnaie, minutes — ou un mélange (ex. : une partie carte + une partie porte-monnaie)."],
+      ["Despesas de telemóvel (0,20 €/min): só quando a consulta foi para um telemóvel E não foi transferida pelo call center. Verifica no detalhe da transação (ID → « plus de détails » → custos faturados ao cliente).",
+       "Frais de mobile (0,20 €/min) : seulement quand la consultation est allée sur un mobile ET n'a pas été transférée par le call center. Vérifie dans le détail de la transaction (ID → « plus de détails » → coûts facturés au client)."],
+      ["Uma fatura alta no espaço cliente pode ter sido paga em minutos (não em euros): confirma no « flux financier ».",
+       "Une facture élevée dans l'espace client peut avoir été payée en minutes (pas en euros) : confirme dans le « flux financier »."]
+    ],
+    atencao: [
+      ["Quadrado amarelo na transação = foi aplicada uma promoção.", "Carré jaune sur la transaction = une promotion a été appliquée."],
+      ["Uma tarifa preferencial de especialista só se aplica se a consulta for lançada ao minuto, sem promoção.",
+       "Un tarif préférentiel de spécialiste ne s'applique que si la consultation est lancée à la minute, sans promotion."],
+      ["Não é difícil, mas exige atenção: lê sempre a fatura antes de responder ao cliente.", "Ce n'est pas difficile, mais il faut de l'attention : lis toujours la facture avant de répondre au client."]
+    ],
+    quiz: [
+      { q: ["Um cliente pergunta se o reembolso já foi feito. Onde confirmas?", "Un client demande si son remboursement a été fait. Où vérifies-tu ?"],
+        o: [["Na linha da transação (« refund ») e no « flux financier » da fatura", "Sur la ligne de transaction (« refund ») et dans le « flux financier » de la facture"], ["Nas notas da ficha", "Dans les notes de la fiche"], ["Pergunto ao especialista", "Je demande au spécialiste"]], a: 0 },
+      { q: ["Quando paga o cliente os 0,20 €/min de telemóvel?", "Quand le client paie-t-il les 0,20 €/min de mobile ?"],
+        o: [["Sempre", "Toujours"], ["Consulta para telemóvel sem transferência pelo call center", "Consultation vers un mobile sans transfert par le call center"], ["Só em fixo", "Seulement sur un fixe"]], a: 1 }
+    ]
+  },
+  {
+    id: "reembolso-5min", fam: "pagamentos", dur: "7 min", data: "29/11/2026",
+    video: "1sOCIP3GmM2lHmfeW16V_dvjTX3ZHYDBD", notas: "1x5KznLL-1UjJIiKU5L4CCoKADxdCrTwibsJreSnDPo8",
+    t: ["Reembolsar uma consulta de menos de 5 minutos", "Rembourser une consultation de moins de 5 minutes"],
+    intro: ["Qualquer conselheira, em qualquer país, pode reembolsar sozinha uma consulta de menos de 5 minutos em que o cliente não teve consulta (sem som, chat ou vídeo que não abriu…).",
+            "Toute conseillère, dans tous les pays, peut rembourser seule une consultation de moins de 5 minutes où le client n'a pas eu de consultation (pas de son, chat ou vidéo qui ne s'ouvre pas…)."],
+    passos: [
+      ["Transações → encontra a consulta (especialista, data, valor) e confirma a duração: menos de 5 minutos.", "Transactions → trouve la consultation (spécialiste, date, montant) et confirme la durée : moins de 5 minutes."],
+      ["Coluna « status fatura »: tem de estar paga (verde).", "Colonne « statut facture » : elle doit être payée (vert)."],
+      ["Clica no link da fatura → seta → Reembolso.", "Clique sur le lien de la facture → flèche → Remboursement."],
+      ["Reembolsa a totalidade (o valor máximo proposto).", "Rembourse la totalité (le montant maximum proposé)."],
+      ["Se o cliente pagou com cartão, pergunta: cartão ou porta-moedas? Valida o reembolso e confirma.", "Si le client a payé par carte, demande : carte ou porte-monnaie ? Valide le remboursement et confirme."]
+    ],
+    tabela: {
+      cab: [["O cliente pagou com…", "Le client a payé avec…"], ["Reembolso possível", "Remboursement possible"]],
+      lin: [
+        [["Cartão", "Carte"], ["Cartão (24–48 h, depende do banco) ou porta-moedas (imediato, pode voltar a consultar logo)", "Carte (24–48 h selon la banque) ou porte-monnaie (immédiat, il peut reconsulter tout de suite)"]],
+        [["Só porta-moedas", "Uniquement porte-monnaie"], ["Só para o porta-moedas", "Uniquement vers le porte-monnaie"]],
+        [["Minutos, vale de aniversário ou vale de especialista", "Minutes, bon d'anniversaire ou bon de spécialiste"], ["Sem botão de reembolso: fala com a Ana, a Sandra ou a Marta (crédito de minutos)", "Pas de bouton de remboursement : parle à Ana, Sandra ou Marta (crédit de minutes)"]]
+      ]
+    },
+    atencao: [
+      ["Fatura pendente / em dívida: NÃO dá para reembolsar. Pede à Ana, à Sandra ou à Marta para corrigir a fatura.",
+       "Facture en attente / impayée : remboursement IMPOSSIBLE. Demande à Ana, Sandra ou Marta de corriger la facture."],
+      ["Casos com minutos ou vales: faz uma reclamação pelo Bobi ou explica tudo no chat do grupo (como pagou, o que pede).",
+       "Cas avec minutes ou bons : fais une réclamation dans Bobi ou explique tout dans le chat du groupe (comment il a payé, ce qu'il demande)."]
+    ],
+    quiz: [
+      { q: ["Precisas de autorização para reembolsar uma consulta de 3 minutos que o cliente não teve?", "As-tu besoin d'une autorisation pour rembourser une consultation de 3 minutes que le client n'a pas eue ?"],
+        o: [["Sim, da Marta", "Oui, de Marta"], ["Não, se a fatura estiver paga", "Non, si la facture est payée"], ["Sim, do nível 2", "Oui, du niveau 2"]], a: 1 },
+      { q: ["O cliente pagou só com o porta-moedas. Para onde vai o reembolso?", "Le client a payé uniquement avec le porte-monnaie. Où va le remboursement ?"],
+        o: [["Para o cartão", "Sur la carte"], ["Para o porta-moedas", "Dans le porte-monnaie"], ["Por transferência", "Par virement"]], a: 1 },
+      { q: ["A fatura está em dívida. O que fazes?", "La facture est impayée. Que fais-tu ?"],
+        o: [["Reembolso na mesma", "Je rembourse quand même"], ["Peço à Ana, à Sandra ou à Marta para corrigir a fatura", "Je demande à Ana, Sandra ou Marta de corriger la facture"]], a: 1 }
+    ]
+  },
+  {
+    id: "reembolso-pacote", fam: "pagamentos", dur: "7 min", data: "03/12/2026",
+    video: "1fkI8Xd6OWnqyAkmKU61Pk5znO72paA0w", notas: "1NqrdVIIJNeOy5CTjkc9pLPR9hkJblatqFck2GYf85Bw",
+    t: ["Reembolsar um pacote que durou menos do que o previsto", "Rembourser un forfait qui a duré moins que prévu"],
+    intro: ["O cliente pagou um pacote (ex.: 15 minutos) mas a consulta durou menos. Calcula-se a diferença e devolve-se para o porta-moedas. Vale também para os pacotes criados pelo próprio especialista.",
+            "Le client a payé un forfait (ex. : 15 minutes) mais la consultation a duré moins. On calcule la différence et on la rend dans le porte-monnaie. Valable aussi pour les forfaits créés par le spécialiste lui-même."],
+    passos: [
+      ["Vê a duração real na transação. Os segundos contam como um minuto inteiro.", "Regarde la durée réelle dans la transaction. Les secondes comptent comme une minute entière."],
+      ["Verifica se o cliente pagou despesas de telemóvel: detalhe da transação → « commission et promo » → custos faturados ao cliente. Transferência pelo call center = 0 €.", "Vérifie si le client a payé des frais de mobile : détail de la transaction → « commission et promo » → coûts facturés au client. Transfert par le call center = 0 €."],
+      ["Preço por minuto = valor pago ÷ minutos do pacote.", "Prix par minute = montant payé ÷ minutes du forfait."],
+      ["Valor devido = preço por minuto × minutos reais.", "Montant dû = prix par minute × minutes réelles."],
+      ["Reembolso = valor pago − valor devido. Ex.: 25 € por 15 min, durou 13 min → 25 ÷ 15 × 13 = 21,67 € → reembolso de 3,33 €.", "Remboursement = montant payé − montant dû. Ex. : 25 € pour 15 min, durée 13 min → 25 ÷ 15 × 13 = 21,67 € → remboursement de 3,33 €."],
+      ["Link da fatura → Reembolso → porta-moedas → escreve o valor → valida o reembolso (2 vezes).", "Lien de la facture → Remboursement → porte-monnaie → saisis le montant → valide le remboursement (2 fois)."],
+      ["Confirma em « meios de pagamento » → detalhe do porta-moedas: aparece o reembolso do serviço cliente.", "Vérifie dans « moyens de paiement » → détail du porte-monnaie : le remboursement du service client apparaît."]
+    ],
+    atencao: [
+      ["Se o cliente pagou os 0,20 €/min de telemóvel, eles entram no total pago: refaz o cálculo com esse total (o vídeo mostra o exemplo).",
+       "Si le client a payé les 0,20 €/min de mobile, ils entrent dans le total payé : refais le calcul avec ce total (la vidéo montre l'exemple)."],
+      ["Primeiros reembolsos ou dúvida no cálculo: pede ao cliente para aguardar, ou desliga e faz o cálculo com calma, depois reembolsa.",
+       "Premiers remboursements ou doute sur le calcul : demande au client de patienter, ou raccroche et fais le calcul au calme, puis rembourse."],
+      ["Calculadora: a do telemóvel ou procura « calculatrice » no computador.", "Calculatrice : celle du téléphone ou cherche « calculatrice » sur l'ordinateur."]
+    ],
+    quiz: [
+      { q: ["Pacote de 20 € por 10 min, a consulta durou 8 min (sem despesas de telemóvel). Quanto reembolsas?", "Forfait de 20 € pour 10 min, la consultation a duré 8 min (sans frais de mobile). Combien rembourses-tu ?"],
+        o: [["2 €", "2 €"], ["4 €", "4 €"], ["16 €", "16 €"]], a: 1 },
+      { q: ["A consulta durou 12 minutos e 10 segundos. Quantos minutos contas?", "La consultation a duré 12 minutes et 10 secondes. Combien de minutes comptes-tu ?"],
+        o: [["12", "12"], ["13", "13"]], a: 1 },
+      { q: ["Para onde vai o reembolso de um pacote?", "Où va le remboursement d'un forfait ?"],
+        o: [["Para o porta-moedas", "Dans le porte-monnaie"], ["Sempre para o cartão", "Toujours sur la carte"], ["Para o especialista", "Au spécialiste"]], a: 0 }
+    ]
+  },
+  {
+    id: "reembolso-saldo", fam: "pagamentos", dur: "10 min", data: "29/11/2026",
+    video: "1ekbFfXwM_acZBF-6PCb7ta4dIRcXCF1u", notas: "1kT9-YOJ0YoBUqZp3RPcyS1xwDLZ2TljN8PobuhswJyE",
+    t: ["Devolver o saldo do porta-moedas ao cliente", "Rendre le solde du porte-monnaie au client"],
+    intro: ["O cliente já não quer consultar e quer o saldo de volta na sua conta (cartão, PayPal, MB Way ou Bizum). O dinheiro volta SEMPRE pelo meio com que foi carregado.",
+            "Le client ne veut plus consulter et veut récupérer son solde sur son compte (carte, PayPal, MB Way ou Bizum). L'argent repart TOUJOURS par le moyen avec lequel il a été chargé."],
+    passos: [
+      ["Meios de pagamento → detalhe do porta-moedas: confirma que o saldo vem de um carregamento do cliente (não de uma promoção/oferta) e de que datas.", "Moyens de paiement → détail du porte-monnaie : confirme que le solde vient d'un chargement du client (pas d'une promo/offre) et de quelles dates."],
+      ["Faturas → procura a fatura de PRÉ-pagamento (carregamento) dessa data. Pós-pagamento = pagamento de uma consulta: não serve.", "Factures → cherche la facture de PRÉ-paiement (chargement) de cette date. Post-paiement = paiement d'une consultation : ça ne sert pas."],
+      ["Detalhe da fatura → Reembolso → o meio de pagamento de origem aparece → escreve o valor → valida.", "Détail de la facture → Remboursement → le moyen de paiement d'origine apparaît → saisis le montant → valide."],
+      ["Saldo vindo de vários carregamentos: um reembolso por fatura de pré-pagamento (ex.: 30 € numa, 1,65 € noutra).", "Solde venant de plusieurs chargements : un remboursement par facture de prépaiement (ex. : 30 € sur l'une, 1,65 € sur l'autre)."],
+      ["Volta aos meios de pagamento e confirma que o saldo ficou a zero.", "Retourne dans les moyens de paiement et confirme que le solde est revenu à zéro."]
+    ],
+    tabela: {
+      cab: [["Carregado por…", "Chargé par…"], ["Reembolso", "Remboursement"]],
+      lin: [
+        [["PayPal / MB Way / Bizum", "PayPal / MB Way / Bizum"], ["Imediato, na conta do cliente", "Immédiat, sur le compte du client"]],
+        [["Cartão", "Carte"], ["24–48 h (depende do banco)", "24–48 h (selon la banque)"]],
+        [["Multibanco", "Multibanco"], ["Não é possível", "Impossible"]]
+      ]
+    },
+    atencao: [
+      ["Promoções, ofertas e prendas NUNCA se reembolsam: só o dinheiro carregado pelo cliente.", "Promos, offres et cadeaux ne se remboursent JAMAIS : seulement l'argent chargé par le client."],
+      ["Nunca faças carregamentos de teste nas contas dos clientes.", "Ne fais jamais de chargement de test sur les comptes clients."],
+      ["Se o saldo não ficou a zero depois do reembolso, avisa a responsável.", "Si le solde n'est pas revenu à zéro après le remboursement, préviens la responsable."]
+    ],
+    quiz: [
+      { q: ["Que fatura usas para devolver o saldo do porta-moedas?", "Quelle facture utilises-tu pour rendre le solde du porte-monnaie ?"],
+        o: [["A de pós-pagamento da última consulta", "Celle de post-paiement de la dernière consultation"], ["A de pré-pagamento (carregamento)", "Celle de prépaiement (chargement)"], ["Qualquer uma", "N'importe laquelle"]], a: 1 },
+      { q: ["A cliente carregou por Multibanco. Podes devolver o saldo?", "La cliente a chargé par Multibanco. Peux-tu rendre le solde ?"],
+        o: [["Sim, por cartão", "Oui, par carte"], ["Não, o Multibanco não permite reembolso", "Non, Multibanco ne permet pas de remboursement"]], a: 1 },
+      { q: ["Ela tem 35 €: 30 € carregados + 5 € de oferta. Quanto podes devolver?", "Elle a 35 € : 30 € chargés + 5 € offerts. Combien peux-tu rendre ?"],
+        o: [["35 €", "35 €"], ["30 €", "30 €"], ["5 €", "5 €"]], a: 1 }
+    ]
+  },
   /* ---------------- CONTA ---------------- */
   {
     id: "suspensao-conta", fam: "conta", dur: "11 min", data: "19/11/2026",
@@ -332,6 +470,48 @@ BCA.temas = [
     ]
   },
 
+  {
+    id: "vales-ofertas", fam: "fidelidade", dur: "27 min", data: "20/11/2026",
+    video: "1_qazfcyw0GkaTrniuKYsXkJJmvUxd-_f", notas: "1zwkyAqqzijUTPy0-VVhxNgtDQaEEDmz3d-HdR2ZZkX8",
+    t: ["Vales, tarifas preferenciais e minutos oferecidos", "Bons, tarifs préférentiels et minutes offertes"],
+    intro: ["Todos os tipos de vales e ofertas que aparecem no porta-moedas: quem os dá, com quem se usam e como lançar a consulta para serem aplicados.",
+            "Tous les types de bons et d'offres qui apparaissent dans le porte-monnaie : qui les donne, avec qui ils s'utilisent et comment lancer la consultation pour qu'ils s'appliquent."],
+    tabela: {
+      cab: [["Tipo", "Type"], ["Regras", "Règles"]],
+      lin: [
+        [["Vale de apadrinhamento ou de aniversário (Wengo)", "Bon de parrainage ou d'anniversaire (Wengo)"], ["Qualquer especialista · numa só consulta, tudo de uma vez · sem promoção, pacote nem oferta de boas-vindas · sem cartão associado, o cliente carrega pelo menos 1 € · respeitar a data de validade", "N'importe quel spécialiste · en une seule consultation, tout d'un coup · sans promo, forfait ni offre de bienvenue · sans carte associée, le client recharge au moins 1 € · respecter la date de validité"]],
+        [["Tarifa preferencial (barra azul)", "Tarif préférentiel (barre bleue)"], ["Oferta pessoal de UM especialista a ESTE cliente · preço mostrado = fixo; telemóvel sem transferência = +0,20 €/min · verde = ativa, laranja = consumida (link para a consulta), PRM = expirou", "Offre personnelle d'UN spécialiste à CE client · prix affiché = fixe ; mobile sans transfert = +0,20 €/min · vert = active, orange = consommée (lien vers la consultation), PRM = expirée"]],
+        [["Vale oferecido por um especialista", "Bon offert par un spécialiste"], ["Só com esse especialista (o nome aparece) · ver canais permitidos e data · vários vales do mesmo especialista podem acumular-se dentro do prazo", "Uniquement avec ce spécialiste (son nom apparaît) · vérifier les canaux autorisés et la date · plusieurs bons du même spécialiste peuvent se cumuler dans les délais"]],
+        [["Bónus de recarga", "Bonus de rechargement"], ["Ganho com recargas grandes pelo espaço cliente · só ao minuto, sem promoção nem pacote", "Gagné avec les grosses recharges via l'espace client · seulement à la minute, sans promo ni forfait"]],
+        [["Minutos oferecidos por um especialista", "Minutes offertes par un spécialiste"], ["Só com esse especialista · descontados automaticamente no início da consulta ao minuto", "Uniquement avec ce spécialiste · déduites automatiquement au début de la consultation à la minute"]],
+        [["Minutos da troca de pontos", "Minutes de l'échange de points"], ["Qualquer especialista · ao minuto, sem promoção · por blocos de 5 · válidos 30 dias · não precisam de cartão nem de carregamento", "N'importe quel spécialiste · à la minute, sans promo · par tranches de 5 · valables 30 jours · pas besoin de carte ni de chargement"]]
+      ]
+    },
+    passos: [
+      ["Porta-moedas → clica no símbolo € para ver o detalhe de cada valor (restrições, especialista, canal, validade).", "Porte-monnaie → clique sur le symbole € pour voir le détail de chaque montant (restrictions, spécialiste, canal, validité)."],
+      ["Sem nome de especialista = pode usar com qualquer um. Com nome = só com esse.", "Pas de nom de spécialiste = utilisable avec n'importe qui. Avec un nom = seulement avec celui-là."],
+      ["Consulta imediata (ou marcação) → escolhe a tarifa STANDARD ao minuto, sem preço riscado.", "Consultation immédiate (ou RDV) → choisis le tarif STANDARD à la minute, sans prix barré."],
+      ["Lança: o vale, a tarifa preferencial ou os minutos aplicam-se sozinhos. Não há nada para validar.", "Lance : le bon, le tarif préférentiel ou les minutes s'appliquent tout seuls. Rien à valider."]
+    ],
+    atencao: [
+      ["PROIBIDO tocar no botão amarelo com a cruz vermelha no porta-moedas: o cliente perde o valor para sempre e nem sempre há alguém para o voltar a creditar.",
+       "INTERDIT de toucher au bouton jaune à croix rouge dans le porte-monnaie : le client perd le montant pour toujours et il n'y a pas toujours quelqu'un pour le recréditer."],
+      ["Vales e ofertas nunca se acumulam com promoções.", "Les bons et offres ne se cumulent jamais avec les promotions."],
+      ["Verifica sempre o detalhe do saldo ANTES de prometer alguma coisa ao cliente.", "Vérifie toujours le détail du solde AVANT de promettre quoi que ce soit au client."],
+      ["Valor « em reserva » = o cliente está numa consulta (ex.: por e-mail) e o dinheiro está bloqueado.", "Montant « en réserve » = le client est en consultation (ex. : par e-mail) et l'argent est bloqué."],
+      ["Ignora a linha « sugestões »: não serve para nada. Cliente indeciso → especialistas a recomendar.", "Ignore la ligne « suggestions » : elle ne sert à rien. Client indécis → spécialistes à recommander."]
+    ],
+    quiz: [
+      { q: ["Uma cliente sem cartão quer usar o vale de aniversário de 30 €. O que falta?", "Une cliente sans carte veut utiliser son bon d'anniversaire de 30 €. Que manque-t-il ?"],
+        o: [["Nada", "Rien"], ["Carregar pelo menos 1 € no porta-moedas", "Charger au moins 1 € dans le porte-monnaie"], ["Uma autorização da Marta", "Une autorisation de Marta"]], a: 1 },
+      { q: ["Como lanças a consulta para aplicar uma tarifa preferencial?", "Comment lances-tu la consultation pour appliquer un tarif préférentiel ?"],
+        o: [["Com o pacote em promoção", "Avec le forfait en promo"], ["Ao minuto, tarifa standard, sem promoção", "À la minute, tarif standard, sans promo"], ["Clicando no botão amarelo", "En cliquant sur le bouton jaune"]], a: 1 },
+      { q: ["Um vale de especialista diz « válido só por telefone ». A cliente quer chat.", "Un bon de spécialiste indique « valable uniquement par téléphone ». La cliente veut le chat."],
+        o: [["Lança por chat, aplica-se na mesma", "Je lance par chat, il s'applique quand même"], ["Explico que o vale só funciona por telefone", "J'explique que le bon ne fonctionne que par téléphone"]], a: 1 },
+      { q: ["O que acontece se tocares no botão amarelo com cruz vermelha?", "Que se passe-t-il si tu touches le bouton jaune à croix rouge ?"],
+        o: [["O vale é aplicado", "Le bon est appliqué"], ["O cliente perde o valor", "Le client perd le montant"], ["Nada", "Rien"]], a: 1 }
+    ]
+  },
   /* ---------------- IA ---------------- */
   {
     id: "ferramentas-ia", fam: "ia", dur: "16 min", data: "18/11/2026",
@@ -366,6 +546,93 @@ BCA.temas = [
       { q: ["Mudaste de assunto com o Gemini. O que fazes?", "Tu changes de sujet avec Gemini. Que fais-tu ?"],
         o: [["Continuo na mesma conversa", "Je continue dans la même conversation"], ["Abro uma nova conversa", "J'ouvre une nouvelle conversation"]], a: 1 }
     ]
+  },
+  /* ---------------- CHAMADAS DE SAÍDA ---------------- */
+  {
+    id: "vigi", fam: "chamadas", dur: "9 min", data: "29/11/2026",
+    video: "1UCv5fBanfetUizV_QvH-Lfa-ROtC_BvN", notas: "1NO2sXftvQGG_Uxolgsj2L5jjJGlKocj56J23aOI0EsM",
+    t: ["Chamadas Vigi: consultas e marcações que falharam", "Appels Vigi : consultations et RDV qui ont échoué"],
+    intro: ["A Vigi centralizada filtra as consultas, marcações e pedidos que falharam e envia-te a chamada de saída. No Graam aparece « Vigi » com um quadrado amarelo que explica o motivo.",
+            "La Vigi centralisée filtre les consultations, RDV et demandes qui ont échoué et t'envoie l'appel sortant. Dans Graam, « Vigi » apparaît avec un carré jaune qui explique le motif."],
+    pontos: [
+      ["Antes de te enviar a chamada, a Vigi já verificou: stop contacto, conta bloqueada (mais de 300 € ou 7 faturas em dívida), cliente já em consulta ou já contactado.",
+       "Avant de t'envoyer l'appel, la Vigi a déjà vérifié : stop contact, compte bloqué (plus de 300 € ou 7 factures impayées), client déjà en consultation ou déjà contacté."],
+      ["O quadrado amarelo diz quando, com que especialista e porquê. É para ti: não o lês ao cliente, serve para preparar o discurso.",
+       "Le carré jaune dit quand, avec quel spécialiste et pourquoi. C'est pour toi : tu ne le lis pas au client, ça sert à préparer ton discours."]
+    ],
+    tabela: {
+      cab: [["Motivo", "Motif"], ["O que aconteceu", "Ce qui s'est passé"], ["O que propões", "Ce que tu proposes"]],
+      lin: [
+        [["MIOR", "MIOR"], ["O lançamento direto da consulta falhou (ou ficou demasiado tempo em fila de espera)", "Le lancement direct de la consultation a échoué (ou est resté trop longtemps en file d'attente)"], ["Fila de espera, outro especialista, consulta imediata ou marcação pela agenda do especialista", "File d'attente, autre spécialiste, consultation immédiate ou RDV via l'agenda du spécialiste"]],
+        [["PROCÉ", "PROCÉ"], ["O cliente começou o pedido e parou (ex.: no carregamento do porta-moedas)", "Le client a commencé la demande et s'est arrêté (ex. : au chargement du porte-monnaie)"], ["Perceber o bloqueio, resolvê-lo e ajudar a lançar a consulta", "Comprendre le blocage, le résoudre et aider à lancer la consultation"]],
+        [["RDV", "RDV"], ["A marcação falhou (ex.: saldo insuficiente) ou foi anulada pelo especialista", "Le RDV a échoué (ex. : solde insuffisant) ou a été annulé par le spécialiste"], ["Nova marcação, verificar o cartão, outro especialista", "Nouveau RDV, vérifier la carte, autre spécialiste"]],
+        [["Menos de 3 min", "Moins de 3 min"], ["Consulta cortada cedo", "Consultation coupée tôt"], ["Confirmar se teve a consulta. Se não e estiver insatisfeito: reembolsar e relançar", "Confirmer s'il a eu sa consultation. Sinon et s'il est mécontent : rembourser et relancer"]]
+      ]
+    },
+    passos: [
+      ["« Olá, bom dia, fala [nome] do serviço de apoio ao cliente da Wengo. Estou a contactá-lo porque recebemos um alerta de uma anomalia técnica numa tentativa de consulta com [especialista]. »",
+       "« Bonjour, c'est [prénom] du service client Wengo. Je vous contacte car nous avons reçu une alerte d'anomalie technique sur une tentative de consultation avec [spécialiste]. »"],
+      ["Pergunta como podes ajudar e ouve o cliente.", "Demande comment tu peux aider et écoute le client."],
+      ["Propõe a solução que corresponde ao motivo (tabela).", "Propose la solution qui correspond au motif (tableau)."],
+      ["Se o cliente já teve a consulta ou está tudo bem: agradece e classifica a chamada no Graam (ex.: « cliente já teve a consulta »).", "Si le client a déjà eu sa consultation ou que tout va bien : remercie et classe l'appel dans Graam (ex. : « le client a déjà eu sa consultation »)."]
+    ],
+    atencao: [
+      ["Marcação falhada por saldo insuficiente: não comeces por dizer isso ao cliente. Fala da anomalia e depois verifica o cartão com ele.",
+       "RDV échoué pour solde insuffisant : ne commence pas par le dire au client. Parle de l'anomalie, puis vérifie la carte avec lui."],
+      ["Mesmo quando foi o especialista a anular, contactamos o cliente para lhe propor outra solução.", "Même quand c'est le spécialiste qui a annulé, on contacte le client pour lui proposer une autre solution."]
+    ],
+    quiz: [
+      { q: ["O quadrado amarelo diz « RDV — saldo insuficiente ». Como começas a chamada?", "Le carré jaune indique « RDV — solde insuffisant ». Comment commences-tu l'appel ?"],
+        o: [["« O seu cartão não tem saldo »", "« Votre carte n'a pas de solde »"], ["Falando de uma anomalia técnica na marcação", "En parlant d'une anomalie technique sur le RDV"], ["Lendo o quadrado amarelo ao cliente", "En lisant le carré jaune au client"]], a: 1 },
+      { q: ["Consulta de menos de 3 minutos, o cliente diz que a teve. O que fazes?", "Consultation de moins de 3 minutes, le client dit qu'il l'a eue. Que fais-tu ?"],
+        o: [["Reembolso", "Je rembourse"], ["Agradeço e classifico a chamada no Graam", "Je remercie et je classe l'appel dans Graam"], ["Lanço outra consulta", "Je lance une autre consultation"]], a: 1 },
+      { q: ["O que quer dizer « MIOR »?", "Que veut dire « MIOR » ?"],
+        o: [["Lançamento direto da consulta que falhou", "Lancement direct de la consultation qui a échoué"], ["Marcação anulada", "RDV annulé"], ["Cliente em dívida", "Client en impayé"]], a: 0 }
+    ]
+  },
+  {
+    id: "relance-inativos", fam: "chamadas", dur: "5 min", data: "15/12/2026",
+    t: ["Campanha « Inativos envolvidos » (Rise & Glow)", "Campagne « Inactifs engagés » (Rise & Glow)"],
+    intro: ["Chamadas de saída para clientes que já conhecem a Wengo mas não consultam há 21 a 90 dias. Objetivo: saber como estão, ouvir a opinião deles e lembrar, sem pressão, que a plataforma continua disponível. NÃO é uma chamada de venda.",
+            "Appels sortants vers des clients qui connaissent déjà Wengo mais n'ont pas consulté depuis 21 à 90 jours. Objectif : prendre de leurs nouvelles, recueillir leur avis et rappeler, sans pression, que la plateforme reste disponible. Ce n'est PAS un appel de vente."],
+    tabela: {
+      cab: [["", ""], ["Critérios", "Critères"], ["Tom", "Ton"]],
+      lin: [
+        [["🔵 RISE (o habitual)", "🔵 RISE (l'habitué)"], ["4 consultas ou mais · total gasto até 200 €", "4 consultations ou plus · total dépensé jusqu'à 200 €"], ["Benevolente, pedagógico: « Tinha feito um caminho interessante com [especialista]… »", "Bienveillant, pédagogue : « Vous aviez fait un chemin intéressant avec [expert]… »"]],
+        [["🟡 GLOW (o VIP)", "🟡 GLOW (le VIP)"], ["4 consultas ou mais · total gasto acima de 200 €", "4 consultations ou plus · total dépensé au-delà de 200 €"], ["Caloroso, premium: « Faz parte dos nossos clientes mais fiéis… »", "Chaleureux, premium : « Vous faites partie de nos clients les plus fidèles… »"]],
+        [["21 a 44 dias sem consultar", "21 à 44 jours sans consulter"], ["Sem oferta", "Pas d'offre"], ["Recomendar um especialista Top / Elite disponível na especialidade habitual", "Recommander un expert Top / Élite disponible dans sa spécialité habituelle"]],
+        [["45 dias ou mais", "45 jours ou plus"], ["Oferta -50 % disponível", "Offre -50 % disponible"], ["Apresentar os -50 % como atenção de fidelidade, sem compromisso", "Présenter les -50 % comme une attention fidélité, sans engagement"]]
+      ]
+    },
+    passos: [
+      ["Abertura: « Bom dia [nome], fala [o teu nome] da Wengo. Estou a ligar para saber como está. Não incomodo? Já há algumas semanas que não falamos… »", "Accroche : « Bonjour [prénom], c'est [ton prénom] de Wengo. Je vous appelle pour prendre de vos nouvelles. Je ne vous dérange pas ? Cela fait quelques semaines que nous ne nous sommes pas parlé… »"],
+      ["Escuta ativa, sem interromper: « Como correram as últimas consultas com [especialista]? O que foi mais útil? O que podemos melhorar? »", "Écoute active, sans interrompre : « Comment s'étaient passés vos derniers échanges avec [expert] ? Qu'est-ce qui vous a été le plus utile ? Qu'est-ce qu'on pourrait améliorer ? »"],
+      ["Proposta conforme os dias sem consultar (21–44: especialista recomendado; 45+: -50 %).", "Rebond selon les jours sans consultation (21–44 : expert recommandé ; 45+ : -50 %)."],
+      ["Fecho caloroso: « Muito obrigada pelo seu tempo e pela sua opinião. Tenha um excelente dia! »", "Clôture chaleureuse : « Merci infiniment pour votre temps et vos retours. Je vous souhaite une excellente journée ! »"]
+    ],
+    pontos: [
+      ["« O que me está a vender? » → « Absolutamente nada! É só uma chamada de acompanhamento. É 100 % livre. »", "« Qu'est-ce que vous me vendez ? » → « Absolument rien ! C'est un simple appel de suivi. Vous êtes 100 % libre. »"],
+      ["« Não tenho tempo » → propor ligar noutra altura, ou não voltar a ligar. Não insistir.", "« Je n'ai pas le temps » → proposer de rappeler à un autre moment, ou de ne plus rappeler. Ne pas insister."],
+      ["« Já não preciso » → « Ótima notícia! A sua conta continua aberta se um dia precisar. »", "« Je n'ai plus besoin » → « Très bonne nouvelle ! Votre compte reste ouvert si le besoin revient un jour. »"],
+      ["« Fiquei desiludido com um especialista » → ouvir, reformular, pedir desculpa em nome da Wengo e registar o incidente no CRM.", "« J'ai été déçu par un expert » → écouter, reformuler, s'excuser au nom de Wengo et tracer l'incident dans le CRM."]
+    ],
+    atencao: [
+      ["Linha vermelha: nunca forçar a venda. A oferta e a recomendação são só uma atenção.", "Ligne rouge : ne jamais forcer la vente. L'offre et la recommandation ne sont qu'une attention."],
+      ["Sinal de fragilidade (dificuldades financeiras, luto, dependência): NENHUMA oferta nem recomendação. Empatia e fecho educado da chamada.", "Signal de fragilité (difficultés financières, deuil, addiction) : AUCUNE offre ni recommandation. Empathie et clôture polie de l'appel."],
+      ["Cliente inativo há 30 dias: não tem direito aos -50 %.", "Client inactif depuis 30 jours : pas droit aux -50 %."]
+    ],
+    links: [
+      { t: ["Brief completo da campanha (Google Doc)", "Brief complet de la campagne (Google Doc)"],
+        url: "https://docs.google.com/document/d/1Bby9R7Ml0PVmOLPfyGOtDwS7r7yqtrkkM17ZyQGU1Xc/edit" }
+    ],
+    quiz: [
+      { q: ["Cliente com 6 consultas e 350 € gastos, sem consultar há 50 dias. Perfil e proposta?", "Client avec 6 consultations et 350 € dépensés, sans consulter depuis 50 jours. Profil et rebond ?"],
+        o: [["RISE, especialista recomendado", "RISE, expert recommandé"], ["GLOW, oferta -50 % como atenção de fidelidade", "GLOW, offre -50 % comme attention fidélité"], ["GLOW, sem oferta", "GLOW, pas d'offre"]], a: 1 },
+      { q: ["A cliente conta que perdeu o marido recentemente. O que fazes?", "La cliente raconte qu'elle a perdu son mari récemment. Que fais-tu ?"],
+        o: [["Proponho os -50 % para a reconfortar", "Je propose les -50 % pour la réconforter"], ["Empatia, nenhuma oferta, fecho educado", "Empathie, aucune offre, clôture polie"], ["Recomendo um especialista", "Je recommande un expert"]], a: 1 },
+      { q: ["Cliente RISE sem consultar há 30 dias. O que propões?", "Client RISE sans consulter depuis 30 jours. Que proposes-tu ?"],
+        o: [["A oferta -50 %", "L'offre -50 %"], ["Um especialista Top / Elite disponível na sua especialidade", "Un expert Top / Élite disponible dans sa spécialité"]], a: 1 }
+    ]
   }
 ];
 
@@ -374,7 +641,6 @@ BCA.embreve = [
   ["Serviço de especialistas", "Service experts"],
   ["Foxi: tickets e reclamações", "Foxi : tickets et réclamations"],
   ["Gestão dos avisos", "Gestion des avis"],
-  ["Analisar uma fatura", "Analyser une facture"],
   ["Gerir um conflito com um cliente", "Gérer un conflit avec un client"]
 ];
 
