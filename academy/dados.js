@@ -7,6 +7,7 @@
 window.BCA = window.BCA || {};
 
 BCA.familias = [
+  { id: "academia", ico: "🎓", t: ["Começar aqui", "Commencer ici"] },
   { id: "bobi", ico: "🖥️", t: ["Bobi e consultas", "Bobi et consultations"] },
   { id: "pagamentos", ico: "💳", t: ["Pagamentos e cobranças", "Paiements et recouvrement"] },
   { id: "conta", ico: "🔐", t: ["Conta do cliente", "Compte client"] },
@@ -16,6 +17,43 @@ BCA.familias = [
 ];
 
 BCA.temas = [
+  /* ---------------- COMEÇAR AQUI ---------------- */
+  {
+    id: "boas-vindas", fam: "academia", dur: "15 min", data: "29/11/2026",
+    video: "1Kv5JdZKkNlY3a7jDnI05F7-1Ir8gQ-Si",
+    t: ["Mensagem da Marta: aprender em autonomia", "Message de Marta : apprendre en autonomie"],
+    intro: ["Porque existe a BestCall Academia, como a usar nos tempos mortos e os lembretes importantes sobre os tickets Foxy.",
+            "Pourquoi la BestCall Academia existe, comment l'utiliser pendant les temps morts et les rappels importants sur les tickets Foxy."],
+    pontos: [
+      ["A Academia é autoformação: os vídeos e os conteúdos ficam aqui para reveres os procedimentos quando quiseres, e para quem chega.",
+       "L'Academia, c'est de l'autoformation : les vidéos et contenus restent ici pour revoir les procédures quand tu veux, et pour les nouvelles arrivées."],
+      ["Objetivo: mais autonomia, menos frustração e uma solução imediata para o cliente.", "Objectif : plus d'autonomie, moins de frustration et une solution immédiate pour le client."],
+      ["Vê os vídeos nos tempos mortos — e OUVE-os: muitas dicas e regras são ditas, não aparecem no ecrã. Toma notas.",
+       "Regarde les vidéos pendant les temps morts — et ÉCOUTE-les : beaucoup d'astuces et de règles sont dites, pas montrées à l'écran. Prends des notes."],
+      ["Na ficha do cliente, usa a bolinha do chat do Bobi: entende todas as línguas. Se não percebes a resposta, volta a perguntar.",
+       "Sur la fiche client, utilise la bulle de chat de Bobi : elle comprend toutes les langues. Si tu ne comprends pas la réponse, redemande."],
+      ["Os vídeos são atualizados quando um procedimento muda. Uma dúvida sobre um vídeo? Envia-a à Marta: sem perguntas, ela considera que está percebido.",
+       "Les vidéos sont mises à jour quand une procédure change. Un doute sur une vidéo ? Envoie-le à Marta : sans question, elle considère que c'est compris."],
+      ["As chamadas são analisadas (discurso, alertas, tempo de ocupação e de pausa): a qualidade é o que faz a diferença da BestCall.",
+       "Les appels sont analysés (discours, alertes, temps d'occupation et de pause) : la qualité est ce qui fait la différence de BestCall."]
+    ],
+    atencao: [
+      ["Tickets Foxy: 48 horas para tratar um ticket.", "Tickets Foxy : 48 heures pour traiter un ticket."],
+      ["Cada tentativa de contacto = um comentário no ticket. Transferes para uma colega (competência, língua)? Escreve porquê no comentário.",
+       "Chaque tentative de contact = un commentaire sur le ticket. Tu transfères à une collègue (compétence, langue) ? Écris pourquoi dans le commentaire."],
+      ["Mesmo resolvido ao telefone (cliente ou especialista), responde SEMPRE no Foxy com um e-mail de conclusão antes de fechar: senão a chamada não fica registada e perde-se ao fim de 30 dias.",
+       "Même résolu au téléphone (client ou spécialiste), réponds TOUJOURS dans Foxy avec un e-mail de conclusion avant de fermer : sinon l'appel n'est pas tracé et disparaît au bout de 30 jours."]
+    ],
+    quiz: [
+      { q: ["Resolveste um ticket Foxy ao telefone com o cliente. O que falta?", "Tu as résolu un ticket Foxy au téléphone avec le client. Que manque-t-il ?"],
+        o: [["Nada, basta fechar", "Rien, il suffit de fermer"], ["Responder no Foxy com um e-mail de conclusão", "Répondre dans Foxy avec un e-mail de conclusion"], ["Criar outro ticket", "Créer un autre ticket"]], a: 1 },
+      { q: ["Quanto tempo tens para tratar um ticket Foxy?", "Combien de temps as-tu pour traiter un ticket Foxy ?"],
+        o: [["24 horas", "24 heures"], ["48 horas", "48 heures"], ["1 semana", "1 semaine"]], a: 1 },
+      { q: ["Porque deves ouvir os vídeos e não só vê-los?", "Pourquoi faut-il écouter les vidéos et pas seulement les regarder ?"],
+        o: [["Porque há dicas e regras ditas que não aparecem no ecrã", "Parce que des astuces et règles sont dites sans apparaître à l'écran"], ["Não é preciso", "Ce n'est pas nécessaire"]], a: 0 }
+    ]
+  },
+
   /* ---------------- BOBI ---------------- */
   {
     id: "ficha-cliente", fam: "bobi", dur: "20 min", data: "18/11/2026",
@@ -299,6 +337,11 @@ BCA.temas = [
   {
     id: "reembolso-pacote", fam: "pagamentos", dur: "7 min", data: "03/12/2026",
     video: "1fkI8Xd6OWnqyAkmKU61Pk5znO72paA0w", notas: "1NqrdVIIJNeOy5CTjkc9pLPR9hkJblatqFck2GYf85Bw",
+    maisVideos: [
+      { video: "17vuX2i1fkmPjRQB2RKCV06_Xu5x7_ghO", t: ["Exemplo 2 (2 min): pacote para telemóvel cortado aos 5 minutos", "Exemple 2 (2 min) : forfait sur mobile coupé à 5 minutes"],
+        nota: ["Pacote de 12 min para telemóvel = 17,40 €. 17,40 ÷ 12 = 1,45 €/min × 5 min = 7,25 € devidos. Pago − devido = reembolso para o porta-moedas.",
+               "Forfait 12 min sur mobile = 17,40 €. 17,40 ÷ 12 = 1,45 €/min × 5 min = 7,25 € dus. Payé − dû = remboursement dans le porte-monnaie."] }
+    ],
     t: ["Reembolsar um pacote que durou menos do que o previsto", "Rembourser un forfait qui a duré moins que prévu"],
     intro: ["O cliente pagou um pacote (ex.: 15 minutos) mas a consulta durou menos. Calcula-se a diferença e devolve-se para o porta-moedas. Vale também para os pacotes criados pelo próprio especialista.",
             "Le client a payé un forfait (ex. : 15 minutes) mais la consultation a duré moins. On calcule la différence et on la rend dans le porte-monnaie. Valable aussi pour les forfaits créés par le spécialiste lui-même."],
