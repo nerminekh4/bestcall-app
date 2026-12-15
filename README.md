@@ -134,3 +134,5 @@ match /academy/{id} {
     && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'direction'];
 }
 ```
+
+Test de reprise du projet — 15/12/2026
