@@ -1,4 +1,4 @@
-# BestCall — Gestion interne
+# BestDesk — outil de gestion interne de BestCall
 
 Application indépendante (Firebase Auth + Firestore + Hosting) — 100% gratuit, plan Spark.
 

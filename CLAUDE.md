@@ -1,6 +1,6 @@
 # CLAUDE.md — BestCall, outil interne (lis-moi avant de toucher au code)
 
-Outil interne de BestCall (MyBestPro), centre d'appels multilingue qui travaille surtout pour le client **Wengo**.
+**BestDesk** — nom de l'appli choisi le 15/12/2026 (logo BestCall + mot « Best**Desk** », Desk en or, dans l'écran de connexion, le menu et le titre de l'onglet). Outil interne de BestCall (MyBestPro), centre d'appels multilingue qui travaille surtout pour le client **Wengo**.
 Créé et maintenu par **Nermine** (admin technique, alternante data/IA). Utilisé par **Marta Alves** (directrice générale, rôle `direction`) et par les **conseillères** (rôle `conseiller`, identifiées par un code agent « Best NN »).
 
 - Site en ligne : https://nerminekhadraoui-blip.github.io/bestcall-app/ (GitHub Pages, branche `main`, racine du dépôt)

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BestCall — Gestion interne</title>
+<title>BestDesk — BestCall</title>
+<meta name="application-name" content="BestDesk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,11 +48,15 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:0;border
 #app{display:none;}
 #app.ready{display:flex;min-height:100vh;}
 .sidebar{width:216px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 14px;position:sticky;top:0;height:100vh;}
-.brand{display:flex;align-items:baseline;gap:6px;padding:0 8px 20px 8px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 8px 20px 8px;border-bottom:1px solid var(--border);margin-bottom:16px;}
 .brand-mark{font-size:19px;font-weight:700;}
 .brand-sub{font-size:11px;color:var(--muted);font-family:"Inter",sans-serif;}
 .brand-logo{max-width:100%;height:auto;display:block;}
 .login-logo{max-width:220px;height:auto;display:block;margin:0 auto 20px;}
+.bd-word{font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:-.4px;color:var(--ink);line-height:1;}
+.bd-word span{color:var(--warm);}
+.login-card .bd-word{font-size:30px;text-align:center;margin:-6px 0 6px;}
+.brand .bd-word{font-size:20px;padding-left:2px;}
 nav{display:flex;flex-direction:column;gap:2px;}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink-soft);border-left:2px solid transparent;user-select:none;}
 .nav-item:hover{background:var(--surface-2);}
@@ -150,7 +155,8 @@ td.cell-repos{background:var(--surface-2);}
 @media (max-width:760px){
   #app.ready{flex-direction:column;}
   .sidebar{width:100%;height:auto;position:relative;flex-direction:row;align-items:center;padding:14px 16px;overflow-x:auto;}
-  .brand{border-bottom:none;padding:0;margin:0 14px 0 0;}
+  .brand{border-bottom:none;padding:0;margin:0 14px 0 0;gap:4px;}
+  .brand .bd-word{font-size:15px;}
   nav{flex-direction:row;}
   .sidebar-foot{display:none;}
   main{padding:20px 16px 48px;}
@@ -166,7 +172,8 @@ td.cell-repos{background:var(--surface-2);}
 <div id="login-screen">
   <div class="login-card">
     <img src="./logo.png" alt="BestCall" class="login-logo">
-    <span class="brand-sub" style="display:block;text-align:center;margin-bottom:20px;margin-top:-12px;">Gestion interne</span>
+    <div class="bd-word" data-no-i18n>Best<span>Desk</span></div>
+    <span class="brand-sub" style="display:block;text-align:center;margin-bottom:20px;">Gestion interne</span>
     <div class="field">
       <label for="login-email">Email ou code agent</label>
       <input type="text" id="login-email" autocomplete="username">
@@ -185,7 +192,7 @@ td.cell-repos{background:var(--surface-2);}
 <!-- ============ APP ============ -->
 <div id="app">
   <aside class="sidebar">
-    <div class="brand"><img src="./logo.png" alt="BestCall" class="brand-logo"></div>
+    <div class="brand"><img src="./logo.png" alt="BestCall" class="brand-logo"><div class="bd-word" data-no-i18n>Best<span>Desk</span></div></div>
     <nav id="nav"></nav>
     <div class="sidebar-foot">
       <div class="role-badge" id="role-badge">…</div>
