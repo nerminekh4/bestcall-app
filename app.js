@@ -79,10 +79,11 @@
 
   // ---------- helpers ----------
   function $(id) { return document.getElementById(id); }
+  // Échappe le texte avant de l'insérer dans le HTML (y compris les guillemets, pour les attributs value="…")
   function esc(s) {
-    var d = document.createElement("div");
-    d.textContent = (s == null ? "" : String(s));
-    return d.innerHTML;
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
   function currentIsoWeek() {
     var now = new Date();
@@ -833,7 +834,7 @@
       var declLe = s.createdAt ? new Date(s.createdAt).toLocaleString("fr-FR") : "—";
       return '<tr>' +
         '<td class="name-cell">' + esc(s.conseillerNom || "—") + '</td>' +
-        '<td><span class="badge badge-signal">' + (TYPE_LABELS[s.type] || s.type) + '</span></td>' +
+        '<td><span class="badge badge-signal">' + esc(TYPE_LABELS[s.type] || s.type) + '</span></td>' +
         '<td>' + esc(s.date || "—") + (s.dateFin ? " → " + esc(s.dateFin) : "") + '</td>' +
         '<td>' + esc(((ajustLabel(s) ? ajustLabel(s) + " " : "") + (s.message || "")).trim()) + '</td>' +
         '<td>' + declLe + '</td>' +
@@ -966,7 +967,7 @@
       var declLe = s.createdAt ? new Date(s.createdAt).toLocaleString("fr-FR") : "—";
       var detail = ((ajustLabel(s) ? ajustLabel(s) + " " : "") + (s.message || "")).trim();
       return '<tr><td>' + esc(s.date) + (s.dateFin ? " → " + esc(s.dateFin) : "") + '</td>' +
-        '<td><span class="badge badge-signal">' + (TYPE_LABELS[s.type] || s.type) + '</span></td>' +
+        '<td><span class="badge badge-signal">' + esc(TYPE_LABELS[s.type] || s.type) + '</span></td>' +
         '<td>' + esc(detail) + '</td><td>' + declLe + '</td></tr>';
     }).join("");
     showModal("modal-signalements");
@@ -1413,7 +1414,7 @@
         if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state">Aucun signalement pour l\'instant.</div></td></tr>'; return; }
         tbody.innerHTML = rows.map(function (s) {
           var declLe = s.createdAt ? new Date(s.createdAt).toLocaleString("fr-FR") : "—";
-          return '<tr><td>' + (TYPE_LABELS[s.type] || s.type) + '</td><td>' + esc(s.date) + (s.dateFin ? " → " + esc(s.dateFin) : "") + '</td><td>' + esc(((ajustLabel(s) ? ajustLabel(s) + " " : "") + (s.message || "")).trim()) + '</td><td>' + declLe + '</td></tr>';
+          return '<tr><td>' + esc(TYPE_LABELS[s.type] || s.type) + '</td><td>' + esc(s.date) + (s.dateFin ? " → " + esc(s.dateFin) : "") + '</td><td>' + esc(((ajustLabel(s) ? ajustLabel(s) + " " : "") + (s.message || "")).trim()) + '</td><td>' + declLe + '</td></tr>';
         }).join("");
       }, function (err) { console.error(err); });
   }

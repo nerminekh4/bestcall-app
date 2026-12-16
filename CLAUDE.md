@@ -34,6 +34,12 @@ Les règles Firestore ne sont PAS dans le dépôt : elles se collent à la main 
 - Marta ne veut des e-mails que pour absences, retards, congés — pas pour les changements de pause/planning.
 - Vidéos Academia : restent dans le Drive de Marta, lues via `drive.google.com/file/d/ID/preview`. Partage du dossier aux comptes Google `@ext.wengo.com` des conseillères, **jamais « tous les utilisateurs disposant du lien »** (les vidéos montrent de vraies fiches clients et le dépôt est public).
 
+## Sécurité (audit du 15/12/2026, à respecter)
+- Règles Firestore « sécurisées » (fichier `firestore.rules.txt` du projet Claude) : un compte n'a accès à rien tant qu'il n'a pas de document `users/{uid}` (l'inscription Firebase est ouverte avec la clé publique, donc `isSignedIn()` seul ne protège RIEN). Une conseillère ne lit que SA fiche `conseillers`, SES plannings/signalements/primes. `agentLogins` : `get` public, `list` interdit. Signalements validés (types autorisés, champs limités). `historique` des plannings : ajout seulement, jamais d'effacement par la conseillère. Toute nouvelle collection est fermée par défaut : écrire sa règle explicitement.
+- Toute donnée Firestore insérée en HTML passe par `esc()` (qui échappe aussi les guillemets), y compris les libellés de type. Liens saisis par l'admin : uniquement http(s) (`safeUrl` dans academy.js).
+- EmailJS : le destinataire doit être fixé dans le modèle EmailJS (adresse de Marta), pas pris de `to_email`, et le domaine du site autorisé seul.
+- Projet Graam (en cours de réflexion, demande de Nermine/Marta) : comparer les connexions Graam des conseillères avec leurs plannings pour fiabiliser les factures. Données de connexion = admin/direction uniquement, collection dédiée fermée aux conseillères (sauf éventuellement leurs propres lignes), jamais dans le dépôt public. Informer les conseillères avant (RGPD).
+
 ## Mise en ligne : toujours proposer le bouton
 La personne qui demande un changement n'est pas forcément technique et ne sait pas qu'il faut autoriser la mise en ligne. Après chaque changement codé, testé et commité, **pose toi-même la question** avec l'outil de questions à choix (AskUserQuestion) : « Je mets ce changement en ligne sur l'outil BestCall ? » → « Oui, mettre en ligne (Recommandé) » / « Non, pas encore ». Sans cet outil : finir par « Réponds simplement oui pour que je le mette en ligne. » Dès le oui : push sur `main`, vérifier, confirmer. Ne jamais terminer une réponse avec un changement prêt sans avoir posé la question.
 
