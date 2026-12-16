@@ -55,6 +55,8 @@
   };
   function u(k) { return UI[k][L]; }
   function T(x) { return Array.isArray(x) ? (x[L] || x[0]) : (x || ""); }
+  // Seuls les liens http(s) sont acceptés (bloque les liens « javascript: »)
+  function safeUrl(u) { u = String(u || "").trim(); return /^https?:\/\//i.test(u) ? u : "#"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function E(x) { return esc(T(x)); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -298,7 +300,7 @@
       }).join("") + '<p class="aca-score" hidden></p>';
     } else {
       h += links.length ? '<ul class="aca-links">' + links.map(function (l) {
-        return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>' + (l.note ? '<small>' + esc(l.note) + '</small>' : '') + (opts.isManager && l.id ? ' <button type="button" class="aca-x" data-del="' + esc(l.id) + '">' + u("remove") + '</button>' : '') + '</li>';
+        return '<li><a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>' + (l.note ? '<small>' + esc(l.note) + '</small>' : '') + (opts.isManager && l.id ? ' <button type="button" class="aca-x" data-del="' + esc(l.id) + '">' + u("remove") + '</button>' : '') + '</li>';
       }).join("") + '</ul>' : '<p class="aca-muted">' + u("noRes") + '</p>';
       if (opts.isManager) h += '<div class="aca-row" style="margin-top:12px"><button type="button" class="aca-btn ghost" data-act="add" data-tema-pre="' + esc(id) + '">+ ' + u("addRes") + '</button></div><div id="aca-form-slot"></div>';
     }
