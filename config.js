@@ -23,5 +23,5 @@ templateId: "template_cv8ybth"
 // du Google Sheet des candidatures (Déployer → Gérer les déploiements → URL de l'application Web).
 // Le script vérifie lui-même que la personne connectée est admin ou direction.
 const candidaturesConfig = {
-  webAppUrl: ""
+  webAppUrl: "https://script.google.com/macros/s/AKfycbxJ1HOeO08c2lLE7T_tex8eqaaumLeYznUMr-AIyv9m19VEu17dCKjLrCHLiBr4Q2g/exec"
 };
