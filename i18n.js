@@ -28,6 +28,7 @@
     "Plannings": "Horários",
     "Signalements": "Comunicações",
     "Paie": "Salários",
+    "Candidatures": "Candidaturas",
     "Formation": "Formação",
     "Academy": "Academy",
     "+ Accès Formation / Academy": "+ Acesso Formação / Academy",

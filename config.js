@@ -18,3 +18,10 @@ const emailjsConfig = {
   serviceId: "service_alf664i",
 templateId: "template_cv8ybth"
 };
+
+// Page Candidatures (admin / direction) : adresse de l'Application Web du script Apps Script
+// du Google Sheet des candidatures (Déployer → Gérer les déploiements → URL de l'application Web).
+// Le script vérifie lui-même que la personne connectée est admin ou direction.
+const candidaturesConfig = {
+  webAppUrl: ""
+};

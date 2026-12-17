@@ -19,7 +19,8 @@
       { view: "paie", label: "Paie" },
       { view: "formation", label: "Formation" },
       { view: "academy", label: "Academy" },
-      { view: "suivi", label: "Suivi" }
+      { view: "suivi", label: "Suivi" },
+      { view: "candidatures", label: "Candidatures" }
     ],
     direction: [
       { view: "conseillers", label: "Conseillers" },
@@ -28,7 +29,8 @@
       { view: "paie", label: "Paie" },
       { view: "formation", label: "Formation" },
       { view: "academy", label: "Academy" },
-      { view: "suivi", label: "Suivi" }
+      { view: "suivi", label: "Suivi" },
+      { view: "candidatures", label: "Candidatures" }
     ],
     conseiller: [
       { view: "mon-planning", label: "Mon planning" },
@@ -272,6 +274,7 @@
         el.classList.add("active");
         var view = el.getAttribute("data-view");
         if (view === "suivi") loadSuivi();
+        if (view === "candidatures") loadCandidatures();
         document.querySelectorAll("section[data-roles]").forEach(function (sec) {
           sec.hidden = sec.id !== "view-" + view;
         });
@@ -387,6 +390,18 @@
     }).catch(function (e) {
       console.warn(e);
       el.innerHTML = '<div class="empty-state">Impossible de charger le suivi (règles Firestore à mettre à jour, voir README).</div>';
+    });
+  }
+
+  // ---------- candidatures (admin / direction) ----------
+  // Données dans le Google Sheet des candidatures, via l'Application Web Apps Script (voir candidatures.js).
+  function loadCandidatures() {
+    var el = $("candidatures-root");
+    if (!el || !window.BCCandidatures) return;
+    if (!(state.role === "admin" || state.role === "direction")) return;
+    BCCandidatures.mount(el, {
+      url: (typeof candidaturesConfig !== "undefined" && candidaturesConfig.webAppUrl) || "",
+      getToken: function () { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error("non connecté")); }
     });
   }
 
